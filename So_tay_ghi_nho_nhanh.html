@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sổ tay ghi nhớ nhanh Tiếng Anh (A1)</title>
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --blue: #1d4ed8;
+      --blue-bg: #eff6ff;
+      --green: #15803d;
+      --green-bg: #f0fdf4;
+      --amber: #b45309;
+      --amber-bg: #fffbeb;
+      --purple: #6d28d9;
+      --purple-bg: #f5f3ff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .container {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 18px 14px 48px;
+    }
+    header {
+      background: #0f172a;
+      color: #fff;
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    h1 { margin: 0 0 4px; font-size: 20px; }
+    .sub { margin: 0; font-size: 13.5px; color: #cbd5e1; }
+    .print-btn {
+      background: #2563eb;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 12px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+    .card-title {
+      display: inline-block;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+    }
+    .t-blue { background: var(--blue-bg); color: var(--blue); }
+    .t-green { background: var(--green-bg); color: var(--green); }
+    .t-amber { background: var(--amber-bg); color: var(--amber); }
+    .t-purple { background: var(--purple-bg); color: var(--purple); }
+    ul { margin: 6px 0 0; padding-left: 18px; font-size: 14px; }
+    li { margin-bottom: 5px; }
+    code {
+      background: #f1f5f9;
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #0f172a;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      margin-top: 6px;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 5px 8px;
+      text-align: left;
+    }
+    th { background: #f8fafc; font-weight: 600; }
+    .note {
+      margin-top: 8px;
+      font-size: 13px;
+      color: #475569;
+      background: #f8fafc;
+      padding: 7px 10px;
+      border-radius: 8px;
+      border-left: 3px solid #94a3b8;
+    }
+    @media print {
+      body { background: #fff; }
+      .print-btn { display: none; }
+      .card { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>Sổ tay ghi nhớ nhanh Tiếng Anh (A1)</h1>
+        <p class="sub">Nhìn 3 giây là nhớ ngay chức năng, vị trí đứng và ví dụ cốt lõi.</p>
+      </div>
+      <button class="print-btn" onclick="window.print()">In / Lưu PDF</button>
+    </header>
+
+    <div class="grid">
+      <!-- 1. DANH TU -->
+      <div class="card">
+        <span class="card-title t-blue">1. Danh từ (Noun) — Tên người, vật, nơi chốn</span>
+        <ul>
+          <li><strong>Số ít (1 cái):</strong> giữ nguyên (<code>book</code>, <code>car</code>, <code>house</code>).</li>
+          <li><strong>Số nhiều (2+ cái):</strong>
+            <br>• Thường: thêm <code>s</code> (<code>books</code>, <code>neighbors</code>)
+            <br>• Đuôi <code>o, s, sh, ch, x</code> ("ô sáu sang chảnh xịn"): thêm <code>es</code> (<code>dishes</code>, <code>buses</code>)
+            <br>• Đuôi phụ âm + <code>y</code> → đổi <code>ies</code> (<code>city → cities</code>)
+            <br>• Đuôi <code>f / fe</code> → đổi <code>ves</code> (<code>wife → wives</code>)
+          </li>
+          <li><strong>Bất quy tắc hay gặp:</strong> <code>child→children</code>, <code>person→people</code>, <code>man→men</code>, <code>woman→women</code>, <code>foot→feet</code>, <code>tooth→teeth</code>.</li>
+        </ul>
+        <div class="note">Không đếm được (không thêm <code>s</code>): <code>water, food, weather, money</code>.</div>
+      </div>
+
+      <!-- 2. MAO TU -->
+      <div class="card">
+        <span class="card-title t-blue">2. Mạo từ (a / an / the) — Đứng trước danh từ</span>
+        <ul>
+          <li><code>a</code> = 1 cái bất kỳ, đứng trước phụ âm: <code>a teacher</code>, <code>a new car</code>.</li>
+          <li><code>an</code> = 1 cái bất kỳ, đứng trước <strong>âm</strong> "uể oải" (<code>u, e, o, a, i</code>): <code>an apple</code>, <code>an engineer</code>, <code>an umbrella</code>.</li>
+          <li><code>the</code> = cái đã xác định rõ (cả 2 đều biết): <code>the bus stop</code>, <code>the weather</code>.</li>
+        </ul>
+        <div class="note">Bẫy: <code>a university</code> (đọc là /juː/ nên dùng <code>a</code>). Không dùng <code>a/an</code> cho số nhiều!</div>
+      </div>
+
+      <!-- 3. DAI TU & TAN NGU -->
+      <div class="card">
+        <span class="card-title t-purple">3. Chủ ngữ — Tân ngữ — Sở hữu</span>
+        <table>
+          <tr><th>Chủ ngữ (làm)</th><th>Tân ngữ (nhận)</th><th>Sở hữu (của...)</th></tr>
+          <tr><td><code>I</code> (tôi)</td><td><code>me</code></td><td><code>my</code> + danh từ</td></tr>
+          <tr><td><code>You</code> (bạn)</td><td><code>you</code></td><td><code>your</code> + danh từ</td></tr>
+          <tr><td><code>He</code> (anh ấy)</td><td><code>him</code></td><td><code>his</code> + danh từ</td></tr>
+          <tr><td><code>She</code> (cô ấy)</td><td><code>her</code></td><td><code>her</code> + danh từ</td></tr>
+          <tr><td><code>It</code> (nó)</td><td><code>it</code></td><td><code>its</code> + danh từ</td></tr>
+          <tr><td><code>We</code> (chúng tôi)</td><td><code>us</code></td><td><code>our</code> + danh từ</td></tr>
+          <tr><td><code>They</code> (họ/chúng)</td><td><code>them</code></td><td><code>their</code> + danh từ</td></tr>
+        </table>
+        <div class="note">Đầu câu → cột 1. Sau động từ/giới từ (<code>help me</code>, <code>with him</code>) → cột 2. Trước danh từ (<code>my house</code>) → cột 3.</div>
+      </div>
+
+      <!-- 4. TO BE -->
+      <div class="card">
+        <span class="card-title t-green">4. Động từ To Be (am / is / are)</span>
+        <ul>
+          <li><strong>Dùng khi:</strong> nói <em>là gì</em> (nghề), <em>như thế nào</em> (tính từ), <em>ở đâu</em> (vị trí).</li>
+          <li><code>I</code> → <code>am</code> (phủ định: <code>am not</code>)</li>
+          <li><code>He / She / It / 1 cái</code> → <code>is</code> (<code>isn't</code>)</li>
+          <li><code>You / We / They / 2+ cái</code> → <code>are</code> (<code>aren't</code>)</li>
+          <li><strong>Câu hỏi:</strong> Đưa <code>Am / Is / Are</code> lên đầu câu (<code>Is she busy?</code>).</li>
+        </ul>
+        <div class="note">Cấm đặt <code>am/is/are</code> ngay trước động từ thường (sai: <code>I am work</code> → đúng: <code>I work</code>).</div>
+      </div>
+
+      <!-- 5. DONG TU THUONG -->
+      <div class="card">
+        <span class="card-title t-green">5. Động từ thường (Verb) — Chỉ hành động</span>
+        <ul>
+          <li>Ví dụ: <code>work</code> (làm), <code>go</code> (đi), <code>live</code> (sống), <code>cook</code> (nấu), <code>eat</code> (ăn).</li>
+          <li><strong>Hiện tại đơn:</strong>
+            <br>• <code>I / You / We / They</code> → giữ nguyên: <code>I work in Hanoi.</code>
+            <br>• <code>He / She / It / 1 người</code> → thêm <code>s / es</code>: <code>She works here.</code>
+          </li>
+          <li><strong>Vị trí trong câu:</strong> <code>Chủ ngữ + Động từ + Tân ngữ</code> (<code>She helps me</code>).</li>
+        </ul>
+      </div>
+
+      <!-- 6. TINH TU & TRANG TU -->
+      <div class="card">
+        <span class="card-title t-amber">6. Tính từ (Adj) & Trạng từ (Adv)</span>
+        <ul>
+          <li><strong>Tính từ</strong> (tả tính chất: <code>busy, clean, expensive, new</code>):
+            <br>• Đứng <strong>sau To Be</strong>: <code>The room is clean.</code>
+            <br>• Đứng <strong>TRƯỚC danh từ</strong> (ngược tiếng Việt): <code>a clean room</code>, <code>a new car</code>.
+          </li>
+          <li><strong>Trạng từ</strong> (mức độ/tần suất: <code>very, usually, always</code>):
+            <br>• <code>very</code> + tính từ: <code>very friendly</code>
+            <br>• <code>usually / always</code> đứng <strong>sau To Be</strong> (<code>is usually hot</code>), <strong>trước động từ thường</strong> (<code>usually go</code>).
+          </li>
+        </ul>
+      </div>
+
+      <!-- 7. GIOI TU -->
+      <div class="card">
+        <span class="card-title t-amber">7. Giới từ (at / on / in) — Nhỏ đến Lớn</span>
+        <table>
+          <tr><th>Giới từ</th><th>Nơi chốn (Ở đâu?)</th><th>Thời gian (Khi nào?)</th></tr>
+          <tr><td><code>at</code> (nhỏ)</td><td><code>at home</code>, <code>at work</code>, <code>at the bus stop</code></td><td><code>at 6 am</code>, <code>at night</code></td></tr>
+          <tr><td><code>on</code> (vừa)</td><td><code>on the table</code>, <code>on the 3rd floor</code></td><td><code>on Sunday</code>, <code>on weekends</code></td></tr>
+          <tr><td><code>in</code> (lớn)</td><td><code>in Hanoi</code>, <code>in China</code>, <code>in the room</code></td><td><code>in the morning</code>, <code>in summer</code></td></tr>
+        </table>
+        <div class="note">Hay gặp thêm: <code>near</code> (gần), <code>far from</code> (xa), <code>with</code> (với), <code>after</code> (sau).</div>
+      </div>
+
+      <!-- 8. DOC PHIEN AM IPA -->
+      <div class="card">
+        <span class="card-title t-purple">8. Mẹo đọc phiên âm /.../ (IPA)</span>
+        <ul>
+          <li><code>ˈ</code> đứng trước tiếng nào → <strong>nhấn mạnh</strong> tiếng đó (<code>/ˈæp.əl/</code> = ÁP-pồ).</li>
+          <li><code>:</code> sau nguyên âm → kéo dài (<code>/iː/</code> dài hơn <code>/ɪ/</code>).</li>
+          <li><strong>Ký hiệu lạ hay gặp:</strong>
+            <br><code>æ</code> = a-e (a bẹt) | <code>ə</code> = ơ nhẹ | <code>ʌ</code> = ă/â ngắn
+            <br><code>ʃ</code> = s nặng | <code>tʃ</code> = ch | <code>dʒ</code> = gi | <code>ŋ</code> = ng
+            <br><code>θ</code> = th thổi hơi | <code>ð</code> = đ rung | <code>j</code> = gi/d (<code>/juː/</code> = you)
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

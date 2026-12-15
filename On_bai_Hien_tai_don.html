@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ôn bài Hiện tại đơn (To Be)</title>
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --primary: #2563eb;
+      --primary-soft: #eff6ff;
+      --ok: #15803d;
+      --ok-soft: #f0fdf4;
+      --warn: #b45309;
+      --warn-soft: #fffbeb;
+      --err: #b91c1c;
+      --err-soft: #fef2f2;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 20px 16px 60px;
+    }
+    header {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-bottom: 16px;
+    }
+    h1 {
+      margin: 0 0 6px;
+      font-size: 20px;
+    }
+    .sub {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+    .control-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+    }
+    select, button {
+      font-family: inherit;
+      font-size: 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      padding: 8px 12px;
+      background: #fff;
+      color: var(--text);
+    }
+    select { max-width: 100%; }
+    button {
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    button:hover { background: #f3f4f6; }
+    button.primary {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    button.primary:hover { background: #1d4ed8; }
+    button.soft {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-color: #bfdbfe;
+    }
+    .tip {
+      margin-top: 10px;
+      font-size: 13px;
+      color: #1e40af;
+      background: var(--primary-soft);
+      padding: 8px 12px;
+      border-radius: 8px;
+    }
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .tab-btn {
+      padding: 9px 16px;
+      font-weight: 600;
+      border-radius: 10px;
+    }
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+      margin-bottom: 12px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .mini-box {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      background: #fafafa;
+      font-size: 14px;
+    }
+    .mini-box strong { color: var(--primary); }
+    .sample-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .sample-item:last-child { border-bottom: none; padding-bottom: 0; }
+    .en { font-size: 16px; font-weight: 600; }
+    .vi { font-size: 14px; color: var(--muted); margin-top: 2px; }
+    .note { font-size: 13px; color: #374151; margin-top: 2px; }
+    .ex-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 10px;
+    }
+    .ex-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+    .ex-q { font-weight: 600; font-size: 15px; }
+    .ex-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    input[type="text"] {
+      flex: 1 1 240px;
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      font-size: 16px;
+      font-family: inherit;
+    }
+    input[type="text"]:focus {
+      outline: 2px solid #93c5fd;
+      border-color: var(--primary);
+    }
+    .hint-box, .result-box {
+      margin-top: 8px;
+      padding: 9px 12px;
+      border-radius: 8px;
+      font-size: 13.5px;
+      display: none;
+    }
+    .hint-box { background: var(--warn-soft); color: #78350f; }
+    .result-box.ok { background: var(--ok-soft); color: var(--ok); display: block; }
+    .result-box.bad { background: var(--err-soft); color: var(--err); display: block; }
+    .section-title {
+      font-size: 16px;
+      font-weight: 700;
+      margin: 18px 0 10px;
+    }
+    .stats {
+      font-size: 13px;
+      color: var(--muted);
+      margin-left: auto;
+    }
+    code {
+      background: #f3f4f6;
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Ôn bài Tiếng Anh: Thì Hiện tại đơn (Động từ To Be)</h1>
+      <p class="sub">Dành cho ôn thầm trên công ty bằng tai nghe — bấm nghe từng câu hoặc luyện gõ dịch 27 câu BTVN.</p>
+
+      <div class="controls">
+        <div class="control-group">
+          <label for="voiceSelect"><strong>Giọng đọc:</strong></label>
+          <select id="voiceSelect"></select>
+        </div>
+        <div class="control-group">
+          <label for="rateSelect"><strong>Tốc độ:</strong></label>
+          <select id="rateSelect">
+            <option value="0.75">0.75x (Chậm cho người mới)</option>
+            <option value="0.9" selected>0.9x (Vừa phải)</option>
+            <option value="1">1.0x (Tự nhiên)</option>
+          </select>
+        </div>
+        <button id="testVoiceBtn" class="soft">Nghe thử giọng</button>
+        <button id="stopSpeakBtn">Dừng đọc</button>
+      </div>
+
+      <div id="voiceTip" class="tip">
+        Mẹo: Mở file này bằng <strong>Microsoft Edge</strong> để có giọng <strong>Online (Natural)</strong> (như Jenny, Aria, Guy) đọc tự nhiên như người thật, không bị giọng máy.
+      </div>
+    </header>
+
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="theory">1. Lý thuyết & 10 câu mẫu</button>
+      <button class="tab-btn" data-tab="exercise">2. Luyện dịch 27 câu BTVN</button>
+    </div>
+
+    <!-- TAB 1: THEORY -->
+    <section id="tab-theory" class="panel active">
+      <div class="card">
+        <strong>Khung xương bắt buộc nhớ (To be = am / is / are)</strong>
+        <div class="grid-3">
+          <div class="mini-box">
+            <strong>1. Khi nào dùng?</strong><br>
+            Khi câu nói <em>là gì</em> (nghề), <em>như thế nào</em> (tính từ), hoặc <em>ở đâu</em> (vị trí).<br>
+            Không đứng ngay trước động từ thường.
+          </div>
+          <div class="mini-box">
+            <strong>2. Chọn từ nào?</strong><br>
+            <code>I</code> → <code>am</code><br>
+            <code>He / She / It / 1 cái</code> → <code>is</code><br>
+            <code>You / We / They / 2+ cái</code> → <code>are</code>
+          </div>
+          <div class="mini-box">
+            <strong>3. Lưu ý a / an</strong><br>
+            1 người / 1 vật phải có <code>a</code> hoặc <code>an</code>.<br>
+            <code>an</code> trước âm u, e, o, a, i (<code>an engineer</code>).<br>
+            <code>university</code> đọc là /ju/ → <code>a university</code>.
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:8px;">
+          <strong>10 câu mẫu từ bài học</strong>
+          <button id="playAllBtn" class="primary">Nghe lần lượt 10 câu</button>
+        </div>
+        <div id="samplesList"></div>
+      </div>
+    </section>
+
+    <!-- TAB 2: EXERCISES -->
+    <section id="tab-exercise" class="panel">
+      <div class="card" style="display:flex; flex-wrap:wrap; align-items:center; gap:10px;">
+        <span>Gõ bản dịch tiếng Anh rồi bấm <strong>Kiểm tra</strong> (hoặc nhấn <code>Enter</code>). Tiến độ tự lưu trên trình duyệt.</span>
+        <label style="display:inline-flex; align-items:center; gap:6px; font-size:13.5px; cursor:pointer;">
+          <input type="checkbox" id="autoHideHint" checked />
+          Tự ẩn gợi ý khi gõ
+        </label>
+        <span id="scoreText" class="stats">Đã đúng: 0 / 27</span>
+        <button id="copyWorkBtn" class="soft">Copy bài làm</button>
+        <button id="downloadWorkBtn" class="soft">Tải bài làm (.txt)</button>
+        <button id="resetProgressBtn">Xóa bài làm</button>
+      </div>
+      <div id="exerciseList"></div>
+    </section>
+  </div>
+
+  <script>
+    const samples = [
+      { en: "I am twenty-eight years old.", vi: "Tôi 28 tuổi.", note: "I đi với am." },
+      { en: "She is friendly.", vi: "Cô ấy thân thiện.", note: "She + is + tính từ." },
+      { en: "Our children are at school.", vi: "Các con của chúng tôi đang ở trường.", note: "children là số nhiều → dùng are." },
+      { en: "I am an office worker.", vi: "Tôi là nhân viên văn phòng.", note: "office bắt đầu bằng âm o → an office worker." },
+      { en: "My husband is an engineer.", vi: "Chồng tôi là kỹ sư.", note: "engineer bắt đầu bằng âm e → an engineer." },
+      { en: "It is a university, not an umbrella.", vi: "Nó là trường đại học, không phải cái ô.", note: "university đọc là /ju/ → a; umbrella đọc là /ʌ/ → an." },
+      { en: "He is not an accountant.", vi: "Anh ấy không phải kế toán.", note: "Phủ định thêm not sau is (is not / isn't)." },
+      { en: "My friends are not at work now.", vi: "Bạn của tôi hiện không ở chỗ làm.", note: "friends có s là số nhiều → are not / aren't." },
+      { en: "Are you a teacher? Yes, I am.", vi: "Bạn có phải giáo viên không? Vâng, đúng vậy.", note: "Câu hỏi đưa Are lên đầu câu." },
+      { en: "Is your job interesting? No, it isn't.", vi: "Công việc của bạn có thú vị không? Không.", note: "your job là 1 việc → dùng Is." }
+    ];
+
+    const exercises = [
+      // Phần a: Câu khẳng định và phủ định (15 câu)
+      {
+        section: "Phần a: Câu khẳng định và phủ định (15 câu)",
+        vi: "1. Em gái tôi là sinh viên đại học.",
+        hint: "em gái tôi: my younger sister (hoặc my sister) | sinh viên đại học: university student (nhớ dùng a hay an?)",
+        answers: [
+          "my younger sister is a university student",
+          "my sister is a university student",
+          "my younger sister is a college student",
+          "my sister is a college student"
+        ]
+      },
+      {
+        vi: "2. Bố tôi rất bận vào các ngày trong tuần.",
+        hint: "bố tôi: my father / my dad | rất bận: very busy | vào các ngày trong tuần: on weekdays",
+        answers: [
+          "my father is very busy on weekdays",
+          "my dad is very busy on weekdays"
+        ]
+      },
+      {
+        vi: "3. Những người hàng xóm của chúng tôi rất thân thiện.",
+        hint: "những người hàng xóm của chúng tôi: our neighbors (số nhiều!) | rất thân thiện: very friendly",
+        answers: [
+          "our neighbors are very friendly",
+          "our neighbours are very friendly"
+        ]
+      },
+      {
+        vi: "4. Nhà hàng yêu thích của tôi ở gần trường đại học.",
+        hint: "nhà hàng yêu thích của tôi: my favorite restaurant | gần: near | trường đại học: the university",
+        answers: [
+          "my favorite restaurant is near the university",
+          "my favourite restaurant is near the university",
+          "my favorite restaurant is close to the university"
+        ]
+      },
+      {
+        vi: "5. Thời tiết ở Hà Nội thường nóng vào mùa hè.",
+        hint: "thời tiết ở Hà Nội: the weather in Hanoi (số ít) | thường: usually (sau to be) | nóng: hot | vào mùa hè: in the summer / in summer",
+        answers: [
+          "the weather in hanoi is usually hot in the summer",
+          "the weather in hanoi is usually hot in summer",
+          "weather in hanoi is usually hot in the summer",
+          "weather in hanoi is usually hot in summer"
+        ]
+      },
+      {
+        vi: "6. Tôi không giỏi nấu ăn nhưng chị gái tôi nấu ăn rất ngon.",
+        hint: "giỏi (việc gì): good at cooking | nhưng: but | chị gái tôi: my older sister / my sister | là một người nấu ăn giỏi: is a very good cook (hoặc cooks very well)",
+        answers: [
+          "i am not good at cooking but my sister is a very good cook",
+          "i am not good at cooking but my older sister is a very good cook",
+          "i am not good at cooking but my sister cooks very well",
+          "i am not good at cooking but my older sister cooks very well"
+        ]
+      },
+      {
+        vi: "7. Những đôi giày này không đắt nhưng chúng rất đẹp.",
+        hint: "những đôi giày này: these shoes (số nhiều) | đắt: expensive | đẹp: nice / beautiful / pretty",
+        answers: [
+          "these shoes are not expensive but they are very nice",
+          "these shoes are not expensive but they are very beautiful",
+          "these shoes are not expensive but they are very pretty"
+        ]
+      },
+      {
+        vi: "8. Anh trai tôi không phải là bác sĩ. Anh ấy là giáo viên tiếng Anh.",
+        hint: "anh trai tôi: my older brother / my brother | bác sĩ: doctor | giáo viên tiếng Anh: English teacher (nhớ a / an!)",
+        answers: [
+          "my brother is not a doctor he is an english teacher",
+          "my older brother is not a doctor he is an english teacher"
+        ]
+      },
+      {
+        vi: "9. Phòng ngủ của tôi không rộng nhưng rất sạch sẽ và thoải mái.",
+        hint: "phòng ngủ của tôi: my bedroom | rộng: big / large / spacious | sạch sẽ: clean | thoải mái: comfortable",
+        answers: [
+          "my bedroom is not big but it is very clean and comfortable",
+          "my bedroom is not large but it is very clean and comfortable",
+          "my bedroom is not spacious but it is very clean and comfortable",
+          "my bedroom is not big but very clean and comfortable",
+          "my bedroom is not large but very clean and comfortable"
+        ]
+      },
+      {
+        vi: "10. Bố mẹ tôi không ở nhà vào buổi sáng. Họ thường ở nơi làm việc.",
+        hint: "bố mẹ tôi: my parents (số nhiều) | ở nhà: at home | vào buổi sáng: in the morning | ở nơi làm việc: at work",
+        answers: [
+          "my parents are not at home in the morning they are usually at work"
+        ]
+      },
+      {
+        vi: "11. Công ty của tôi không ở Ấn Độ, công ty của tôi ở Trung Quốc.",
+        hint: "công ty của tôi: my company | Ấn Độ: India | Trung Quốc: China (dùng giới từ in)",
+        answers: [
+          "my company is not in india my company is in china",
+          "my company is not in india it is in china"
+        ]
+      },
+      {
+        vi: "12. Cửa hàng này không mở cửa vào Chủ Nhật.",
+        hint: "cửa hàng này: this store / this shop | mở cửa (tính từ): open | vào Chủ Nhật: on Sunday / on Sundays",
+        answers: [
+          "this store is not open on sunday",
+          "this shop is not open on sunday",
+          "this store is not open on sundays",
+          "this shop is not open on sundays"
+        ]
+      },
+      {
+        vi: "13. John không cao nhưng anh ấy rất đẹp trai.",
+        hint: "cao: tall | đẹp trai: handsome",
+        answers: [
+          "john is not tall but he is very handsome"
+        ]
+      },
+      {
+        vi: "14. Nhà tôi không lớn nhưng nó rất ấm cúng.",
+        hint: "nhà tôi: my house | lớn: big / large | ấm cúng: cozy",
+        answers: [
+          "my house is not big but it is very cozy",
+          "my house is not large but it is very cozy",
+          "my house is not big but it is very cosy"
+        ]
+      },
+      {
+        vi: "15. Bây giờ tôi không ở công ty. Tôi đang ở quán cà phê.",
+        hint: "bây giờ: now | ở công ty: at the company / at work | ở quán cà phê: at a coffee shop / at a cafe",
+        answers: [
+          "i am not at my company now i am at a coffee shop",
+          "i am not at the company now i am at a coffee shop",
+          "i am not at work now i am at a coffee shop",
+          "now i am not at the company i am at a coffee shop",
+          "i am not at my company now i am at a cafe",
+          "i am not at work now i am at a cafe"
+        ]
+      },
+      // Phần b: Câu hỏi Yes/No với to be (12 câu)
+      {
+        section: "Phần b: Câu hỏi Yes/No với to be (12 câu)",
+        vi: "1. Bạn có mệt sau giờ làm việc không?",
+        hint: "mệt: tired | sau giờ làm việc: after work",
+        answers: [
+          "are you tired after work"
+        ]
+      },
+      {
+        vi: "2. Em trai bạn có phải là học sinh trung học không?",
+        hint: "em trai bạn: your younger brother / your brother | học sinh trung học: high school student",
+        answers: [
+          "is your younger brother a high school student",
+          "is your brother a high school student"
+        ]
+      },
+      {
+        vi: "3. Những quyển sách này có phải của bạn không?",
+        hint: "những quyển sách này: these books (số nhiều) | của bạn: yours (hoặc your books)",
+        answers: [
+          "are these books yours",
+          "are these your books"
+        ]
+      },
+      {
+        vi: "4. Siêu thị này có mở cửa vào cuối tuần không?",
+        hint: "siêu thị này: this supermarket | mở cửa: open | vào cuối tuần: on weekends / on the weekend / at the weekend",
+        answers: [
+          "is this supermarket open on weekends",
+          "is this supermarket open on the weekend",
+          "is this supermarket open at the weekend"
+        ]
+      },
+      {
+        vi: "5. Bố mẹ bạn có bận vào buổi tối không?",
+        hint: "bố mẹ bạn: your parents | bận: busy | vào buổi tối: in the evening / in the evenings",
+        answers: [
+          "are your parents busy in the evening",
+          "are your parents busy in the evenings"
+        ]
+      },
+      {
+        vi: "6. Phòng ngủ của bạn có sạch sẽ và gọn gàng không?",
+        hint: "phòng ngủ của bạn: your bedroom | sạch sẽ: clean | gọn gàng: tidy / neat",
+        answers: [
+          "is your bedroom clean and tidy",
+          "is your bedroom clean and neat"
+        ]
+      },
+      {
+        vi: "7. Những món ăn ở nhà hàng này có đắt không?",
+        hint: "những món ăn: the dishes (số nhiều → are) hoặc đồ ăn nói chung: the food (số ít → is) | ở nhà hàng này: at this restaurant / in this restaurant",
+        answers: [
+          "are the dishes at this restaurant expensive",
+          "are the dishes in this restaurant expensive",
+          "is the food at this restaurant expensive",
+          "is the food in this restaurant expensive"
+        ]
+      },
+      {
+        vi: "8. Bạn và chị gái có cùng tuổi không?",
+        hint: "bạn và chị gái: you and your sister (2 người → are) | cùng tuổi: the same age",
+        answers: [
+          "are you and your sister the same age",
+          "are you and your older sister the same age"
+        ]
+      },
+      {
+        vi: "9. Nhà của bạn có gần trạm xe buýt không?",
+        hint: "nhà của bạn: your house | gần: near | trạm xe buýt: the bus stop / the bus station",
+        answers: [
+          "is your house near the bus stop",
+          "is your house near the bus station",
+          "is your house close to the bus stop"
+        ]
+      },
+      {
+        vi: "10. Bộ phim này có thú vị hay nhàm chán?",
+        hint: "bộ phim này: this movie / this film | thú vị: interesting | hay: or | nhàm chán: boring",
+        answers: [
+          "is this movie interesting or boring",
+          "is this film interesting or boring"
+        ]
+      },
+      {
+        vi: "11. Nhà bạn ở gần hay xa công ty?",
+        hint: "nhà bạn: your house | gần: near | hay: or | xa: far from | công ty: your company / the company",
+        answers: [
+          "is your house near or far from your company",
+          "is your house near or far from the company",
+          "is your house close to or far from your company"
+        ]
+      },
+      {
+        vi: "12. Bố mẹ bạn có phải 50 tuổi không?",
+        hint: "bố mẹ bạn: your parents | 50 tuổi: fifty years old / 50 years old",
+        answers: [
+          "are your parents 50 years old",
+          "are your parents fifty years old",
+          "are your parents 50",
+          "are your parents fifty"
+        ]
+      }
+    ];
+
+    const voiceSelect = document.getElementById("voiceSelect");
+    const rateSelect = document.getElementById("rateSelect");
+    const voiceTip = document.getElementById("voiceTip");
+    let voices = [];
+    let playAllCancelled = false;
+
+    function scoreVoice(v) {
+      let s = 0;
+      const name = v.name.toLowerCase();
+      if (v.lang.startsWith("en-US")) s += 20;
+      else if (v.lang.startsWith("en")) s += 10;
+      else return -100;
+      if (name.includes("natural")) s += 100;
+      if (name.includes("online")) s += 50;
+      if (name.includes("google")) s += 40;
+      if (name.includes("jenny") || name.includes("aria") || name.includes("guy")) s += 20;
+      return s;
+    }
+
+    let voiceRetryCount = 0;
+    function populateVoices() {
+      if (!("speechSynthesis" in window)) {
+        voiceSelect.innerHTML = "<option>Trình duyệt không hỗ trợ đọc</option>";
+        voiceTip.innerHTML = "Trình duyệt/app bạn đang mở <strong>không hỗ trợ phát giọng nói</strong>. Trên điện thoại Samsung, hãy mở file bằng <strong>Google Chrome</strong> hoặc <strong>Microsoft Edge</strong> (không mở trong Zalo / Trình xem HTML).";
+        return;
+      }
+      const all = speechSynthesis.getVoices();
+      voices = all
+        .filter(v => v.lang.toLowerCase().startsWith("en"))
+        .sort((a, b) => scoreVoice(b) - scoreVoice(a));
+
+      voiceSelect.innerHTML = "";
+      if (voices.length === 0) {
+        voiceSelect.innerHTML = "<option>Dùng giọng mặc định (en-US)</option>";
+        if (voiceRetryCount < 5) {
+          voiceRetryCount++;
+          setTimeout(populateVoices, 300);
+        } else {
+          voiceTip.innerHTML = "Không thấy danh sách giọng tiếng Anh. Nếu dùng <strong>Samsung</strong> không nghe được: mở bằng <strong>Chrome</strong>, rồi vào <em>Cài đặt máy → Quản lý chung → Chuyển văn bản thành giọng nói → chọn Google</em> và tải gói tiếng Anh.";
+        }
+        return;
+      }
+      voices.forEach((v, idx) => {
+        const opt = document.createElement("option");
+        opt.value = idx;
+        opt.textContent = `${v.name} (${v.lang})`;
+        voiceSelect.appendChild(opt);
+      });
+
+      const hasNatural = voices.some(v => v.name.toLowerCase().includes("natural") || v.name.toLowerCase().includes("google"));
+      if (hasNatural) {
+        voiceTip.innerHTML = `Đã tìm thấy giọng tự nhiên: <strong>${voices[0].name}</strong>. Bạn có thể đeo tai nghe và bấm nghe ngay.`;
+      }
+    }
+
+    if ("speechSynthesis" in window) {
+      populateVoices();
+      speechSynthesis.onvoiceschanged = populateVoices;
+    } else {
+      populateVoices();
+    }
+
+    let speakTimer = null;
+    function speakText(text, onEnd) {
+      if (!("speechSynthesis" in window)) {
+        alert("App bạn đang mở không hỗ trợ đọc tiếng Anh. Hãy mở trang này bằng Chrome hoặc Microsoft Edge.");
+        return;
+      }
+      if (speakTimer) clearTimeout(speakTimer);
+      const wasBusy = speechSynthesis.speaking || speechSynthesis.pending;
+      if (wasBusy) speechSynthesis.cancel();
+
+      const startSpeak = () => {
+        try { speechSynthesis.resume(); } catch {}
+        const u = new SpeechSynthesisUtterance(text);
+        const selected = voices[Number(voiceSelect.value)];
+        if (selected) u.voice = selected;
+        u.lang = selected ? selected.lang : "en-US";
+        u.rate = parseFloat(rateSelect.value);
+        voiceTip.textContent = "Đang chuẩn bị đọc...";
+        u.onstart = () => { voiceTip.textContent = "Đang đọc: " + text; };
+        u.onerror = (e) => {
+          voiceTip.textContent = "Không phát được giọng (" + (e.error || "lỗi TTS") + "). Trên Samsung hãy kiểm tra mở bằng Chrome và bật Google Text-to-Speech.";
+        };
+        u.onend = () => {
+          if (onEnd) onEnd();
+        };
+        speechSynthesis.speak(u);
+      };
+
+      if (wasBusy) {
+        speakTimer = setTimeout(startSpeak, 80);
+      } else {
+        startSpeak();
+      }
+    }
+
+    document.getElementById("testVoiceBtn").addEventListener("click", () => {
+      playAllCancelled = true;
+      speakText("Hello! Let's practice English together. I am an office worker.");
+    });
+
+    document.getElementById("stopSpeakBtn").addEventListener("click", () => {
+      playAllCancelled = true;
+      if ("speechSynthesis" in window) speechSynthesis.cancel();
+    });
+
+    // Tabs
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById("tab-" + btn.dataset.tab).classList.add("active");
+      });
+    });
+
+    // Render samples
+    const samplesList = document.getElementById("samplesList");
+    samples.forEach((item, i) => {
+      const div = document.createElement("div");
+      div.className = "sample-item";
+      div.innerHTML = `
+        <div>
+          <div class="en">${i + 1}. ${item.en}</div>
+          <div class="vi">${item.vi}</div>
+          <div class="note">Ghi chú: ${item.note}</div>
+        </div>
+        <button class="soft" data-speak="${i}">Nghe</button>
+      `;
+      div.querySelector("button").addEventListener("click", () => {
+        playAllCancelled = true;
+        speakText(item.en);
+      });
+      samplesList.appendChild(div);
+    });
+
+    document.getElementById("playAllBtn").addEventListener("click", () => {
+      playAllCancelled = false;
+      let idx = 0;
+      function next() {
+        if (playAllCancelled || idx >= samples.length) return;
+        const text = samples[idx].en;
+        idx++;
+        speakText(text, () => {
+          setTimeout(next, 900);
+        });
+      }
+      next();
+    });
+
+    // Normalize answer for flexible checking
+    function normalize(str) {
+      return str
+        .toLowerCase()
+        .replace(/[’']/g, "'")
+        .replace(/\bi'm\b/g, "i am")
+        .replace(/\bhe's\b/g, "he is")
+        .replace(/\bshe's\b/g, "she is")
+        .replace(/\bit's\b/g, "it is")
+        .replace(/\byou're\b/g, "you are")
+        .replace(/\bwe're\b/g, "we are")
+        .replace(/\bthey're\b/g, "they are")
+        .replace(/\bisn't\b/g, "is not")
+        .replace(/\baren't\b/g, "are not")
+        .replace(/[.,?!;:]/g, " ")
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
+    const STORAGE_KEY = "huong_present_simple_tobe_v1";
+    let saved = {};
+    try { saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"); } catch {}
+
+    function saveProgress() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(saved)); } catch {}
+      updateScore();
+    }
+
+    function updateScore() {
+      let correct = 0;
+      exercises.forEach((ex, i) => {
+        const val = normalize(saved[i] || "");
+        if (val && ex.answers.some(a => normalize(a) === val)) correct++;
+      });
+      document.getElementById("scoreText").textContent = `Đã đúng: ${correct} / ${exercises.length}`;
+    }
+
+    const exerciseList = document.getElementById("exerciseList");
+    exercises.forEach((ex, i) => {
+      if (ex.section) {
+        const h = document.createElement("div");
+        h.className = "section-title";
+        h.textContent = ex.section;
+        exerciseList.appendChild(h);
+      }
+      const box = document.createElement("div");
+      box.className = "ex-item";
+      box.innerHTML = `
+        <div class="ex-head">
+          <div class="ex-q">${ex.vi}</div>
+        </div>
+        <div class="ex-row">
+          <input type="text" placeholder="Gõ câu tiếng Anh vào đây..." value="${(saved[i] || "").replace(/"/g, "&quot;")}" />
+          <button class="primary check-btn">Kiểm tra</button>
+          <button class="hint-btn">Gợi ý từ</button>
+          <button class="soft listen-btn">Nghe đáp án</button>
+        </div>
+        <div class="hint-box">${ex.hint}</div>
+        <div class="result-box"></div>
+      `;
+
+      const input = box.querySelector("input");
+      const hintBtn = box.querySelector(".hint-btn");
+      const hintBox = box.querySelector(".hint-box");
+      const resultBox = box.querySelector(".result-box");
+
+      function setHintVisible(show) {
+        hintBox.style.display = show ? "block" : "none";
+        hintBtn.textContent = show ? "Ẩn gợi ý" : "Gợi ý từ";
+      }
+
+      function check() {
+        saved[i] = input.value;
+        saveProgress();
+        const userNorm = normalize(input.value);
+        if (!userNorm) {
+          resultBox.className = "result-box bad";
+          resultBox.textContent = "Bạn hãy gõ thử câu tiếng Anh trước nhé.";
+          return;
+        }
+        const ok = ex.answers.some(a => normalize(a) === userNorm);
+        const prettyAns = ex.answers[0].charAt(0).toUpperCase() + ex.answers[0].slice(1) + (ex.vi.includes("?") ? "?" : ".");
+        if (ok) {
+          resultBox.className = "result-box ok";
+          resultBox.textContent = `Chuẩn rồi! Đáp án tham khảo: "${prettyAns}"`;
+        } else {
+          resultBox.className = "result-box bad";
+          resultBox.innerHTML = `Chưa khớp lắm. Đáp án gợi ý: <strong>${prettyAns}</strong>`;
+        }
+      }
+
+      input.addEventListener("input", () => {
+        saved[i] = input.value;
+        saveProgress();
+        if (document.getElementById("autoHideHint").checked) {
+          setHintVisible(false);
+          resultBox.className = "result-box";
+          resultBox.textContent = "";
+        }
+      });
+      input.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") check();
+      });
+      box.querySelector(".check-btn").addEventListener("click", check);
+      hintBtn.addEventListener("click", () => {
+        setHintVisible(hintBox.style.display !== "block");
+      });
+      box.querySelector(".listen-btn").addEventListener("click", () => {
+        playAllCancelled = true;
+        const prettyAns = ex.answers[0].charAt(0).toUpperCase() + ex.answers[0].slice(1) + (ex.vi.includes("?") ? "?" : ".");
+        speakText(prettyAns);
+      });
+
+      exerciseList.appendChild(box);
+    });
+
+    function buildSubmissionText() {
+      const lines = ["BÀI LÀM - THÌ HIỆN TẠI ĐƠN (TO BE)", ""];
+      exercises.forEach((ex, i) => {
+        if (ex.section) lines.push("=== " + ex.section + " ===");
+        const ans = (saved[i] || "").trim() || "(Chưa làm)";
+        lines.push(ex.vi);
+        lines.push("-> " + ans);
+        lines.push("");
+      });
+      return lines.join("\n");
+    }
+
+    document.getElementById("copyWorkBtn").addEventListener("click", async () => {
+      const text = buildSubmissionText();
+      try {
+        await navigator.clipboard.writeText(text);
+        const btn = document.getElementById("copyWorkBtn");
+        btn.textContent = "Đã copy!";
+        setTimeout(() => { btn.textContent = "Copy bài làm"; }, 1800);
+      } catch {
+        prompt("Trình duyệt không cho copy tự động, bạn bôi đen và copy thủ công nhé:", text);
+      }
+    });
+
+    document.getElementById("downloadWorkBtn").addEventListener("click", () => {
+      const blob = new Blob([buildSubmissionText()], { type: "text/plain;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "Bai_lam_Hien_tai_don.txt";
+      a.click();
+      URL.revokeObjectURL(a.href);
+    });
+
+    document.getElementById("resetProgressBtn").addEventListener("click", () => {
+      saved = {};
+      saveProgress();
+      exerciseList.querySelectorAll("input").forEach(inp => inp.value = "");
+      exerciseList.querySelectorAll(".result-box").forEach(r => { r.className = "result-box"; r.textContent = ""; });
+    });
+
+    updateScore();
+  </script>
+</body>
+</html>
