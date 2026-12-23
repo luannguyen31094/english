@@ -114,15 +114,40 @@
       border-radius: 8px;
       border-left: 3px solid #94a3b8;
     }
+    .nav-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .nav-link {
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+    }
+    .nav-link.active {
+      background: #2563eb;
+      color: #fff;
+      border-color: #2563eb;
+    }
     @media print {
       body { background: #fff; }
-      .print-btn { display: none; }
+      .nav-bar, .print-btn { display: none; }
       .card { break-inside: avoid; }
     }
   </style>
 </head>
 <body>
   <div class="container">
+    <nav class="nav-bar">
+      <a class="nav-link active" href="./index.html">1. Sổ tay Từ loại &amp; Cơ bản (A1)</a>
+      <a class="nav-link" href="./Tra_cuu_12_thi.html">2. Tra cứu 12 Thì &amp; Cấu trúc câu</a>
+    </nav>
     <header>
       <div>
         <h1>Sổ tay ghi nhớ nhanh Tiếng Anh (A1)</h1>

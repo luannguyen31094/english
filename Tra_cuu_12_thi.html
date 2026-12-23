@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tra cứu 12 Thì &amp; Cấu trúc câu Tiếng Anh</title>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="icon" type="image/png" sizes="180x180" href="./apple-touch-icon.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --blue: #1d4ed8;
+      --blue-bg: #eff6ff;
+      --green: #15803d;
+      --green-bg: #f0fdf4;
+      --amber: #b45309;
+      --amber-bg: #fffbeb;
+      --purple: #6d28d9;
+      --purple-bg: #f5f3ff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 18px 14px 48px;
+    }
+    .nav-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .nav-link {
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+    }
+    .nav-link.active {
+      background: #2563eb;
+      color: #fff;
+      border-color: #2563eb;
+    }
+    header {
+      background: #0f172a;
+      color: #fff;
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    h1 { margin: 0 0 4px; font-size: 20px; }
+    .sub { margin: 0; font-size: 13.5px; color: #cbd5e1; }
+    .print-btn {
+      background: #2563eb;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+    }
+    .card-title {
+      display: inline-block;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+    }
+    .t-blue { background: var(--blue-bg); color: var(--blue); }
+    .t-green { background: var(--green-bg); color: var(--green); }
+    .t-amber { background: var(--amber-bg); color: var(--amber); }
+    .t-purple { background: var(--purple-bg); color: var(--purple); }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 12px;
+    }
+    .grid .card { margin-bottom: 0; }
+    ul { margin: 6px 0 0; padding-left: 18px; font-size: 14px; }
+    li { margin-bottom: 6px; }
+    code {
+      background: #f1f5f9;
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #0f172a;
+    }
+    .table-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    table {
+      width: 100%;
+      min-width: 760px;
+      border-collapse: collapse;
+      font-size: 13.5px;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 7px 9px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: #f8fafc;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    tr.group-row td {
+      background: #eff6ff;
+      color: #1e40af;
+      font-weight: 700;
+      font-size: 13px;
+    }
+    .note {
+      margin-top: 8px;
+      font-size: 13px;
+      color: #475569;
+      background: #f8fafc;
+      padding: 7px 10px;
+      border-radius: 8px;
+      border-left: 3px solid #94a3b8;
+    }
+    @media print {
+      body { background: #fff; }
+      .nav-bar, .print-btn { display: none; }
+      .card { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav class="nav-bar">
+      <a class="nav-link" href="./index.html">1. Sổ tay Từ loại &amp; Cơ bản (A1)</a>
+      <a class="nav-link active" href="./Tra_cuu_12_thi.html">2. Tra cứu 12 Thì &amp; Cấu trúc câu</a>
+    </nav>
+
+    <header>
+      <div>
+        <h1>Tra cứu nhanh 12 Thì &amp; Cấu trúc câu Tiếng Anh</h1>
+        <p class="sub">Tổng hợp công thức 12 thì, Modal Verbs, Bị động, Câu điều kiện, So sánh &amp; các mẫu câu hay gặp.</p>
+      </div>
+      <button class="print-btn" onclick="window.print()">In / Lưu PDF</button>
+    </header>
+
+    <!-- 1. 12 THI -->
+    <div class="card">
+      <span class="card-title t-blue">1. Bảng tổng hợp 12 Thì (Tenses)</span>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Thì</th>
+              <th>Khẳng định (+)</th>
+              <th>Phủ định (-)</th>
+              <th>Nghi vấn (?)</th>
+              <th>Cách dùng chính</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="group-row"><td colspan="5">Nhóm Hiện tại (Present)</td></tr>
+            <tr>
+              <td><strong>Hiện tại đơn</strong></td>
+              <td><code>S + am/is/are + N/Adj</code><br><code>S + V(s/es)</code></td>
+              <td><code>S + am/is/are + not...</code><br><code>S + do/does not + V</code></td>
+              <td><code>Am/Is/Are + S...?</code><br><code>Do/Does + S + V?</code></td>
+              <td>Thói quen, sự thật, nghề nghiệp</td>
+            </tr>
+            <tr>
+              <td><strong>Hiện tại tiếp diễn</strong></td>
+              <td><code>S + am/is/are + V-ing</code></td>
+              <td><code>S + am/is/are not + V-ing</code></td>
+              <td><code>Am/Is/Are + S + V-ing?</code></td>
+              <td>Đang xảy ra ngay lúc nói</td>
+            </tr>
+            <tr>
+              <td><strong>Hiện tại hoàn thành</strong></td>
+              <td><code>S + have/has + V3/ed</code></td>
+              <td><code>S + haven't/hasn't + V3/ed</code></td>
+              <td><code>Have/Has + S + V3/ed?</code></td>
+              <td>Bắt đầu ở quá khứ, còn liên quan hiện tại</td>
+            </tr>
+            <tr>
+              <td><strong>HT hoàn thành tiếp diễn</strong></td>
+              <td><code>S + have/has + been + V-ing</code></td>
+              <td><code>S + haven't/hasn't + been + V-ing</code></td>
+              <td><code>Have/Has + S + been + V-ing?</code></td>
+              <td>Nhấn mạnh sự liên tục của hành động</td>
+            </tr>
+
+            <tr class="group-row"><td colspan="5">Nhóm Quá khứ (Past)</td></tr>
+            <tr>
+              <td><strong>Quá khứ đơn</strong></td>
+              <td><code>S + was/were + N/Adj</code><br><code>S + V2/ed</code></td>
+              <td><code>S + wasn't/weren't...</code><br><code>S + didn't + V</code></td>
+              <td><code>Was/Were + S...?</code><br><code>Did + S + V?</code></td>
+              <td>Đã xảy ra và kết thúc hẳn trong quá khứ</td>
+            </tr>
+            <tr>
+              <td><strong>Quá khứ tiếp diễn</strong></td>
+              <td><code>S + was/were + V-ing</code></td>
+              <td><code>S + wasn't/weren't + V-ing</code></td>
+              <td><code>Was/Were + S + V-ing?</code></td>
+              <td>Đang xảy ra tại 1 thời điểm quá khứ</td>
+            </tr>
+            <tr>
+              <td><strong>Quá khứ hoàn thành</strong></td>
+              <td><code>S + had + V3/ed</code></td>
+              <td><code>S + hadn't + V3/ed</code></td>
+              <td><code>Had + S + V3/ed?</code></td>
+              <td>Xảy ra trước 1 hành động khác ở quá khứ</td>
+            </tr>
+            <tr>
+              <td><strong>QK hoàn thành tiếp diễn</strong></td>
+              <td><code>S + had + been + V-ing</code></td>
+              <td><code>S + hadn't + been + V-ing</code></td>
+              <td><code>Had + S + been + V-ing?</code></td>
+              <td>Liên tục trước 1 mốc quá khứ</td>
+            </tr>
+
+            <tr class="group-row"><td colspan="5">Nhóm Tương lai (Future)</td></tr>
+            <tr>
+              <td><strong>Tương lai đơn</strong></td>
+              <td><code>S + will + V</code></td>
+              <td><code>S + won't + V</code></td>
+              <td><code>Will + S + V?</code></td>
+              <td>Quyết định tức thì, dự đoán không căn cứ</td>
+            </tr>
+            <tr>
+              <td><strong>Tương lai gần</strong></td>
+              <td><code>S + am/is/are + going to + V</code></td>
+              <td><code>S + am/is/are not + going to + V</code></td>
+              <td><code>Am/Is/Are + S + going to + V?</code></td>
+              <td>Dự định, kế hoạch có sẵn</td>
+            </tr>
+            <tr>
+              <td><strong>Tương lai tiếp diễn</strong></td>
+              <td><code>S + will + be + V-ing</code></td>
+              <td><code>S + won't + be + V-ing</code></td>
+              <td><code>Will + S + be + V-ing?</code></td>
+              <td>Đang diễn ra tại 1 thời điểm tương lai</td>
+            </tr>
+            <tr>
+              <td><strong>Tương lai hoàn thành</strong></td>
+              <td><code>S + will + have + V3/ed</code></td>
+              <td><code>S + won't + have + V3/ed</code></td>
+              <td><code>Will + S + have + V3/ed?</code></td>
+              <td>Hoàn tất trước 1 mốc trong tương lai</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="grid">
+      <!-- 2. MODAL VERBS -->
+      <div class="card">
+        <span class="card-title t-green">2. Động từ khuyết thiếu (Modal Verbs)</span>
+        <p style="margin:0 0 8px; font-size:14px;">Dùng chung 1 công thức bất kể chủ ngữ số ít hay số nhiều (không bao giờ thêm <code>s/es</code>):</p>
+        <ul>
+          <li><strong>Công thức:</strong> <code>S + Modal Verb + V (nguyên mẫu)</code></li>
+          <li><strong>Các từ thông dụng:</strong> <code>can / could</code> (có thể), <code>may / might</code> (có lẽ), <code>must</code> (phải), <code>should</code> (nên), <code>have to</code> (phải — chia theo chủ ngữ).</li>
+        </ul>
+      </div>
+
+      <!-- 3. PASSIVE VOICE -->
+      <div class="card">
+        <span class="card-title t-green">3. Câu bị động (Passive Voice)</span>
+        <p style="margin:0 0 8px; font-size:14px;">Dùng khi muốn nhấn mạnh người/vật chịu tác động thay vì người làm.</p>
+        <ul>
+          <li><strong>Công thức gốc:</strong> <code>S + be + V3/ed (+ by O)</code></li>
+          <li><strong>Hiện tại đơn:</strong> <code>S + am/is/are + V3/ed</code></li>
+          <li><strong>Quá khứ đơn:</strong> <code>S + was/were + V3/ed</code></li>
+          <li><strong>Hiện tại tiếp diễn:</strong> <code>S + am/is/are + being + V3/ed</code></li>
+          <li><strong>Hiện tại hoàn thành:</strong> <code>S + have/has + been + V3/ed</code></li>
+          <li><strong>Tương lai đơn / Modal:</strong> <code>S + will/can/must... + be + V3/ed</code></li>
+        </ul>
+      </div>
+
+      <!-- 4. CONDITIONALS -->
+      <div class="card">
+        <span class="card-title t-amber">4. Câu điều kiện (If)</span>
+        <ul>
+          <li><strong>Loại 0 (Sự thật hiển nhiên):</strong><br><code>If + S + V(hiện tại đơn), S + V(hiện tại đơn)</code></li>
+          <li><strong>Loại 1 (Có thể xảy ra ở hiện tại/tương lai):</strong><br><code>If + S + V(hiện tại đơn), S + will/can/may + V</code></li>
+          <li><strong>Loại 2 (Giả định trái thực tế ở hiện tại):</strong><br><code>If + S + V2/ed (to be dùng were), S + would/could + V</code></li>
+          <li><strong>Loại 3 (Giả định trái thực tế ở quá khứ):</strong><br><code>If + S + had + V3/ed, S + would/could + have + V3/ed</code></li>
+        </ul>
+      </div>
+
+      <!-- 5. COMPARISONS -->
+      <div class="card">
+        <span class="card-title t-amber">5. So sánh (Tính từ / Trạng từ)</span>
+        <ul>
+          <li><strong>So sánh bằng:</strong> <code>S + be/V + as + adj/adv + as + O</code></li>
+          <li><strong>So sánh hơn:</strong>
+            <br>• Ngắn (1 âm tiết): <code>S + be/V + adj/adv-er + than + O</code>
+            <br>• Dài (≥ 2 âm tiết): <code>S + be/V + more + adj/adv + than + O</code>
+          </li>
+          <li><strong>So sánh nhất:</strong>
+            <br>• Ngắn: <code>S + be/V + the + adj/adv-est</code>
+            <br>• Dài: <code>S + be/V + the most + adj/adv</code>
+          </li>
+        </ul>
+      </div>
+
+      <!-- 6. OTHER STRUCTURES -->
+      <div class="card" style="grid-column: 1 / -1;">
+        <span class="card-title t-purple">6. Các cấu trúc câu cực kỳ hay gặp khác</span>
+        <ul>
+          <li><strong>Câu ước (Wish):</strong>
+            <br>• Ước cho hiện tại: <code>S + wish(es) + S + V2/ed (were)</code>
+            <br>• Ước cho quá khứ: <code>S + wish(es) + S + had + V3/ed</code>
+          </li>
+          <li><strong>Câu tường thuật (gián tiếp):</strong> Lùi 1 thì của động từ chính (<code>am/is → was</code>, <code>V(s/es) → V2/ed</code>, <code>will → would</code>, <code>can → could</code>).</li>
+          <li><strong>Mệnh đề quan hệ (nối 2 câu):</strong> Dùng <code>who</code> (người - làm chủ ngữ), <code>whom</code> (người - làm tân ngữ), <code>which</code> (vật), <code>that</code> (cả người và vật), <code>whose</code> (sở hữu).</li>
+          <li><strong>Danh động từ &amp; Động từ nguyên mẫu:</strong>
+            <br>• Sau giới từ (<code>in, on, at, about, of...</code>) + <code>V-ing</code>
+            <br>• Sau <code>enjoy, like, love, avoid, finish, mind, suggest</code> + <code>V-ing</code>
+            <br>• Sau <code>want, decide, plan, hope, need, promise, agree</code> + <code>to V</code>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
